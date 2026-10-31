@@ -132,7 +132,7 @@ main{max-width:1100px;margin:22px auto;padding:0 14px}.section{display:none}.sec
 </style>
 </head><body>
 <header><div id="headerWatermark" class="header-watermark" aria-hidden="true"></div><div class="head"><img id="siteLogo" class="logo" alt="logo"><div class="brand"><h1 id="siteName">NORTH NILACHAL SPORTING CENTRE</h1><small id="regNo">Registration No.: S/1L/81249</small><small style="display:block;opacity:.8">Member Management System</small></div></div>
-<nav><button class="active" data-tab="home">🏠 Home</button><button data-tab="members" style="font-size:15px">👥 Members</button><button data-tab="apply">📝 Membership Form</button><button data-tab="pricing">💳 Membership & Pricing</button><button id="adminBtn">🔒 Admin</button></nav></header>
+<nav><button class="active" data-tab="home">🏠 Home</button><button data-tab="members" style="font-size:15px">👥 Members</button><button data-tab="apply">📝 Membership Form</button><button data-tab="pricing">💳 Membership & Pricing</button><button data-tab="contact">📞 Contact Us</button><button id="adminBtn">🔒 Admin</button></nav></header>
 <main>
 <div class="notice-wrap">
   <div class="notice-bar">
@@ -190,6 +190,32 @@ main{max-width:1100px;margin:22px auto;padding:0 14px}.section{display:none}.sec
     <div class="actions" style="justify-content:flex-start">
       <button type="button" class="btn green" onclick="openTab('apply')">📝 Apply for Membership</button>
       <button type="button" class="btn primary" onclick="openTab('members')">👥 View Members / Renew</button>
+    </div>
+  </div>
+</section>
+<section id="contact" class="section">
+  <div class="card">
+    <h2>📞 Contact Us</h2>
+    <p style="color:#52606d;line-height:1.7">নর্থ নীলাচল স্পোর্টিং সেন্টার সংক্রান্ত যেকোনো তথ্য বা সহযোগিতার জন্য নিচের নম্বরগুলিতে যোগাযোগ করুন।</p>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:14px">
+      <div class="card" style="margin:0;border:1px solid #e5ebf2">
+        <b>📱 9831959822</b>
+        <div class="actions" style="justify-content:flex-start;flex-wrap:wrap">
+          <a class="btn primary" href="tel:9831959822" style="text-decoration:none">Call Now</a>
+          <a class="btn green" href="https://wa.me/919831959822" target="_blank" rel="noopener" style="text-decoration:none">WhatsApp</a>
+        </div>
+      </div>
+      <div class="card" style="margin:0;border:1px solid #e5ebf2">
+        <b>📱 9339452328</b>
+        <div class="actions" style="justify-content:flex-start;flex-wrap:wrap">
+          <a class="btn primary" href="tel:9339452328" style="text-decoration:none">Call Now</a>
+          <a class="btn green" href="https://wa.me/919339452328" target="_blank" rel="noopener" style="text-decoration:none">WhatsApp</a>
+        </div>
+      </div>
+    </div>
+    <div class="hint" style="margin-top:15px">
+      <b>📍 Address:</b> North Nilachal, Birati, Kolkata – 700134<br>
+      <b>✉️ Email:</b> <a href="mailto:northnilachalsc@gmail.com">northnilachalsc@gmail.com</a>
     </div>
   </div>
 </section>
@@ -1392,9 +1418,9 @@ function openTab(id){
   document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));
   const sec=$(id);if(sec)sec.classList.add('active');
   document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));
-  if(id==='home')document.querySelector('[data-tab=home]').classList.add('active');
-  if(id==='members'){document.querySelector('[data-tab=members]').classList.add('active');rows()}
-  if(id==='pricing')document.querySelector('[data-tab=pricing]').classList.add('active');
+  const activeTab=document.querySelector('nav button[data-tab="'+id+'"]');
+  if(activeTab)activeTab.classList.add('active');
+  if(id==='members')rows();
   if(id==='apply'){
       document.querySelector('[data-tab=apply]').classList.add('active');
       setDefaultPaymentDates();
