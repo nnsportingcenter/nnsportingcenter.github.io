@@ -46,6 +46,7 @@ main{max-width:1100px;margin:22px auto;padding:0 14px}.section{display:none}.sec
 
 .name-uppercase{text-transform:uppercase;}
 
+.member-view-tabs{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.member-view-tabs .btn{white-space:nowrap}@media(max-width:600px){.member-view-tabs{width:100%}.member-view-tabs .btn{flex:1}}
 .member-row{cursor:pointer}.member-row:hover{background:#f7fbff}.member-detail-photo{width:100%;height:100%;object-fit:cover;display:block}#memberDetailGrid .detail-item{background:#f7f9fc;border-radius:10px;padding:10px}#memberDetailGrid .detail-label{display:block;font-size:12px;color:#667;margin-bottom:3px}#memberDetailGrid .detail-value{font-weight:700;color:#172033;word-break:break-word}
 .member-self-edit{margin-top:16px;padding:14px;border:1px solid #dbe7f5;border-radius:12px;background:#f8fbff}.member-self-edit h3{margin:0 0 8px;color:#173b63;font-size:17px}.member-self-edit-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.member-self-edit .input{margin-top:4px}.member-edit-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:12px;flex-wrap:wrap}@media(max-width:760px){.member-self-edit-grid{grid-template-columns:1fr}}
 </style>
@@ -145,7 +146,7 @@ main{max-width:1100px;margin:22px auto;padding:0 14px}.section{display:none}.sec
 <audio id="siteVoice" preload="auto"></audio>
 
 <section id="home" class="section active"><div id="loadingNotice" class="card hint" style="display:none;text-align:center;font-weight:700">⏳ Member details are loading… Please wait</div><div id="diagnosticNotice" class="card" style="display:none;margin:8px 0;background:#fff7ed;color:#9a3412;border-left:5px solid #ea580c"><b>⚠️ Member data connection problem</b><div id="diagnosticText" style="margin-top:6px;white-space:pre-wrap;font-size:14px"></div><button type="button" class="btn primary" style="margin-top:10px" onclick="loadData()">🔄 আবার চেষ্টা করুন</button></div><div id="birthdayTop"></div><div class="grid"><div class="card stat" id="totalMembersCard" role="button" tabindex="0" title="View all members" style="cursor:pointer">Total Members<b id="total">0</b></div><div class="card stat" id="birthdayTodayCard" role="button" tabindex="0" title="View today’s birthdays" style="cursor:pointer">Birthdays Today<b id="birthdayTodayCount">0</b></div><div class="card stat" id="renewalDueCard" role="button" tabindex="0" title="View renewal due members" style="cursor:pointer">Renewal Due<b id="due">0</b></div><div class="card stat" id="expiredCard" role="button" tabindex="0" title="View expired members" style="cursor:pointer">Expired<b id="expired">0</b></div></div><div class="card upcoming-birthday" id="upcomingBirthdayCard" role="button" tabindex="0" title="Click to view next member birthday"><h2>🎂 Upcoming Birthday</h2><div id="upcomingBirthdayInfo" style="display:none;margin-top:7px"><b class="next-bday-name" id="nextBdayName"></b><div class="next-bday-meta" id="nextBdayMeta"></div></div></div><div class="card" id="durgaPujaCard" role="button" tabindex="0" title="Open Durga Puja link" style="border-left:5px solid #d97706;background:linear-gradient(135deg,#fff7ed,#fffbeb);cursor:pointer"><h2 style="margin:0;color:#9a3412">🌺 আমাদের দুর্গাপূজা</h2><p id="durgaPujaText" style="margin:8px 0 0;color:#7c2d12">দুর্গাপূজার বিস্তারিত দেখতে এখানে ক্লিক করুন 🔗</p></div></section>
-<section id="members" class="section"><div class="grid member-summary-grid" style="display:none!important"><div class="card stat"><span>Total Members</span><b id="membersTotal">0</b></div><div class="card stat"><span>Renewal Due</span><b id="membersDue">0</b></div><div class="card stat"><span>Expired</span><b id="membersExpired">0</b></div></div><div class="toolbar"><input id="search" class="input" placeholder="Name/Mobile দিয়ে খুঁজুন"><button id="addBtn" class="btn primary" style="display:none">+ Add Member</button></div><div id="membersScrollbarTop" class="members-scrollbar-top" aria-label="Member list horizontal scrollbar"><div id="membersScrollbarTopInner" class="members-scrollbar-top-inner"></div></div><div class="card tablewrap" id="membersTableWrap"><table><thead><tr><th>Photo</th><th>Member ID</th><th id="memberTypeHead" style="display:none">Member Type</th><th>Name</th><th>Gender</th><th>Blood Group</th><th id="dobHead">Date of Birth</th><th id="feeHead" style="display:none">Fee</th><th>Payment Date</th><th>Validity</th><th id="aadhaarHead">Aadhaar (Last 4)</th><th>Action</th></tr></thead><tbody id="rows"><tr><td colspan="13">⏳ Members loading...</td></tr></tbody></table></div></section>
+<section id="members" class="section"><div class="grid member-summary-grid" style="display:none!important"><div class="card stat"><span>Total Members</span><b id="membersTotal">0</b></div><div class="card stat"><span>Renewal Due</span><b id="membersDue">0</b></div><div class="card stat"><span>Expired</span><b id="membersExpired">0</b></div></div><div class="toolbar"><input id="search" class="input" placeholder="Name/Mobile দিয়ে খুঁজুন"><div class="member-view-tabs" role="group" aria-label="Member category"><button type="button" id="maleMembersViewBtn" class="btn primary" onclick="setMemberView('male')">👨 পুরুষ সদস্য</button><button type="button" id="femaleMembersViewBtn" class="btn light" onclick="setMemberView('female')">🌸 নারী শক্তি</button></div><button id="addBtn" class="btn primary" style="display:none">+ Add Member</button></div><div id="membersScrollbarTop" class="members-scrollbar-top" aria-label="Member list horizontal scrollbar"><div id="membersScrollbarTopInner" class="members-scrollbar-top-inner"></div></div><div class="card tablewrap" id="membersTableWrap"><table><thead><tr><th>Photo</th><th>Member ID</th><th id="memberTypeHead" style="display:none">Member Type</th><th>Name</th><th>Gender</th><th>Blood Group</th><th id="dobHead">Date of Birth</th><th id="feeHead" style="display:none">Fee</th><th>Payment Date</th><th>Validity</th><th id="aadhaarHead">Aadhaar (Last 4)</th><th>Action</th></tr></thead><tbody id="rows"><tr><td colspan="13">⏳ Members loading...</td></tr></tbody></table></div></section>
 
 <section id="pricing" class="section">
   <div class="card">
@@ -927,7 +928,7 @@ function apply(){
     $('scrollNoticeText').textContent=noticeText||'';
     $('scrollNoticeText').style.display=noticeText?'inline-block':'none';
   }
-  const pujaCard=$('durgaPujaCard');if(pujaCard){pujaCard.style.display='block';pujaCard.onclick=async()=>{let link=String(settings.durgaPujaLink||'').trim();if(!link){try{const latest=await rest('/rpc/get_public_settings',{method:'POST',body:JSON.stringify({})});const freshLink=extractDurgaPujaLink(latest);if(freshLink){settings.durgaPujaLink=freshLink;link=freshLink;saveFastCache();}}catch(err){console.warn('Durga Puja link refresh failed:',err);}}if(link){window.location.href=link;}else{alert('দুর্গাপূজার লিংক এখনও যোগ করা হয়নি। Admin Settings থেকে লিংক দিন।')}};pujaCard.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pujaCard.click();}};}
+  const pujaCard=$('durgaPujaCard');if(pujaCard){pujaCard.style.display='none';pujaCard.onclick=async()=>{let link=String(settings.durgaPujaLink||'').trim();if(!link){try{const latest=await rest('/rpc/get_public_settings',{method:'POST',body:JSON.stringify({})});const freshLink=extractDurgaPujaLink(latest);if(freshLink){settings.durgaPujaLink=freshLink;link=freshLink;saveFastCache();}}catch(err){console.warn('Durga Puja link refresh failed:',err);}}if(link){window.location.href=link;}else{alert('দুর্গাপূজার লিংক এখনও যোগ করা হয়নি। Admin Settings থেকে লিংক দিন।')}};pujaCard.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pujaCard.click();}};}
   applyVoice();
   if(admin){
     $('clubName').value=settings.name||'North Nilachal Sporting Center';
@@ -1056,10 +1057,20 @@ function render(){
   $('birthdayTop').innerHTML=b.length?'<div class="card birthday"><h2>🎉 Birthdays Today!</h2><b>'+b.map(x=>esc(memberName(x.name))).join(', ')+'</b></div>':'';
   rows();
 }
+let memberView='male';
+function isFemaleMember(m){const g=String(m.gender||'').trim().toLowerCase();return ['female','f','woman','women','মহিলা','নারী','মেয়ে','মেয়ে'].includes(g);}
+function isMaleMember(m){const g=String(m.gender||'').trim().toLowerCase();return ['male','m','man','men','পুরুষ','ছেলে'].includes(g);}
+function setMemberView(view){
+  memberView=view==='female'?'female':'male';
+  const maleBtn=$('maleMembersViewBtn'),femaleBtn=$('femaleMembersViewBtn');
+  if(maleBtn){maleBtn.className='btn '+(memberView==='male'?'primary':'light');}
+  if(femaleBtn){femaleBtn.className='btn '+(memberView==='female'?'primary':'light');}
+  rows();
+}
 function rows(){
   try{
     let q=($('search').value||'').toLowerCase();
-    let list=sortedMembers(members.filter(m=>(String(m.name||'')+' '+String(m.phone||'')+' '+String(m.mobile||'')).toLowerCase().includes(q)));
+    let list=sortedMembers(members.filter(m=>(memberView==='female'?isFemaleMember(m):isMaleMember(m))&&(String(m.name||'')+' '+String(m.phone||'')+' '+String(m.mobile||'')).toLowerCase().includes(q)));
   $('dobHead').style.display=admin?'table-cell':'none';$('feeHead').style.display=admin?'table-cell':'none';if($('memberTypeHead'))$('memberTypeHead').style.display=admin?'table-cell':'none';if($('aadhaarHead'))$('aadhaarHead').textContent=admin?'Aadhaar Number':'Aadhaar (Last 4)';
   $('rows').innerHTML=list.length?list.map(m=>{
     let s=st(m),id=getMemberId(m)||'—';
@@ -1625,7 +1636,7 @@ async function loadApplications(){
 function renderApplications(){
   const pending=applications.filter(a=>(a.status||'pending')==='pending');
   $('pendingCount').textContent=pending.length;
-  $('applicationRows').innerHTML=pending.length?pending.map(a=>'<tr><td><b>'+esc(memberName(a.name))+'</b></td><td>'+esc(a.phone||'—')+'</td><td>₹'+Number(a.fee||0)+' ('+validityMonths(a)+' মাস)</td><td>'+fmtDateTime(a.payment_time)+'</td><td>'+fmt(a.paid)+'</td><td>'+ (a.created_at?fmtDateTime(a.created_at):'—')+'</td><td><button class="btn green" onclick="approveApplication(\''+a.id+'\')">Verify & Approve</button> <button class="btn red" onclick="rejectApplication(\''+a.id+'\')">Reject</button></td></tr>').join(''):'<tr><td colspan="7">No pending applications.</td></tr>';
+  $('applicationRows').innerHTML=pending.length?pending.map(a=>'<tr><td><b>'+esc(memberName(a.name))+'</b></td><td>'+esc(a.phone||'—')+'</td><td>'+(String(a.gender||'').toLowerCase()==='female'&&Number(a.fee||0)===0&&String(a.transaction_id||'')==='FREE-FEMALE'?'FREE (12 মাস)':'₹'+Number(a.fee||0)+' ('+validityMonths(a)+' মাস)')+'</td><td>'+fmtDateTime(a.payment_time)+'</td><td>'+fmt(a.paid)+'</td><td>'+ (a.created_at?fmtDateTime(a.created_at):'—')+'</td><td><button class="btn green" onclick="approveApplication(\''+a.id+'\')">Verify & Approve</button> <button class="btn red" onclick="rejectApplication(\''+a.id+'\')">Reject</button></td></tr>').join(''):'<tr><td colspan="7">No pending applications.</td></tr>';
 }
 
 window.approveApplication=async id=>{
@@ -1641,8 +1652,10 @@ window.approveApplication=async id=>{
   }
   const fee=Number(a.fee||0);
   const txn=String(a.transaction_id||'').trim();
-  if(fee<100)return alert('Payment amount invalid.');
-  if(!txn)return alert('এই payment-এর Transaction ID / UTR নেই। আগে UTR/Transaction ID দিতে হবে.');
+  const isFemaleFree=String(a.gender||'').trim().toLowerCase()==='female' && fee===0 && txn==='FREE-FEMALE';
+  // Female applications are free for 12 months; paid applications still require a valid amount and UTR.
+  if(!isFemaleFree && fee<100)return alert('Payment amount invalid.');
+  if(!isFemaleFree && !txn)return alert('এই payment-এর Transaction ID / UTR নেই। আগে UTR/Transaction ID দিতে হবে.');
 
   // Existing-member renewal/payment: Admin verification is the ONLY place
   // where validity is extended. The member never gets validity on submit.
@@ -1650,7 +1663,7 @@ window.approveApplication=async id=>{
     const m=members.find(x=>x.id===a.member_id);
     if(!m)return alert('Member record not found for this payment.');
     const currentEnd=validityDate(m);
-    const months=validityMonths({fee});
+    const months=isFemaleFree?12:validityMonths({fee});
     const currentMonth=currentEnd ? membershipMonthIndex(currentEnd) : membershipMonthIndex('2026-06-01');
     const base=iso(monthIndexToDate(currentMonth+1));
     const newEnd=addMonths(base,months);
@@ -1677,7 +1690,7 @@ window.approveApplication=async id=>{
       m.paid=base;m.fee=fee;m.validity_end=newEnd;
       applications=applications.map(x=>x.id===id?{...x,status:'approved'}:x);
       render();renderApplications();
-      alert('✅ Payment Verified & Renewal Approved.\nAmount: ₹'+fee+' = '+months+' মাস\nValidity: '+fmt(base)+' to '+fmt(newEnd)+'\nUTR: '+txn);
+      alert(isFemaleFree?'✅ Free Female Membership renewed for 12 months.\nValidity: '+fmt(base)+' to '+fmt(newEnd):'✅ Payment Verified & Renewal Approved.\nAmount: ₹'+fee+' = '+months+' মাস\nValidity: '+fmt(base)+' to '+fmt(newEnd)+'\nUTR: '+txn);
     }catch(e){alert('Payment approval failed: '+e.message)}
     return;
   }
@@ -1688,7 +1701,7 @@ window.approveApplication=async id=>{
   const newId=nextMemberId('regular');
   const memberFee=fee;
   const memberPaid=a.paid||todayISO();
-  const memberValidity=initialMembershipEnd(memberFee);
+  const memberValidity=isFemaleFree?initialMembershipEnd(1200):initialMembershipEnd(memberFee);
   const member={id:crypto.randomUUID(),member_id:newId,name:memberName(a.name),father_name:memberName(a.father_name||''),gender:a.gender||'',phone:a.phone||'',aadhaar:a.aadhaar||'',dob:a.dob||'',blood:a.blood||'',fee:memberFee,paid:memberPaid,validity_end:memberValidity,address:a.address||'',photo:a.photo||''};
   try{
     await rest('/members',{method:'POST',headers:{'Prefer':'return=minimal'},body:JSON.stringify(member)});
@@ -1698,7 +1711,7 @@ window.approveApplication=async id=>{
     });
     saveMemberType(member.id,'regular');members=[...members,member];applications=applications.map(x=>x.id===id?{...x,status:'approved',member_id:newId}:x);
     render();renderApplications();
-    alert('✅ Payment Verified & Member Approved.\nMember ID: '+newId+'\nValidity: '+fmt(memberPaid)+' to '+fmt(memberValidity)+'\nUTR: '+txn);
+    alert(isFemaleFree?'✅ Free Female Membership Approved.\nMember ID: '+newId+'\nMembership: FREE — 12 months\nValidity: '+fmt(initialMembershipStart())+' to '+fmt(memberValidity):'✅ Payment Verified & Member Approved.\nMember ID: '+newId+'\nValidity: '+fmt(memberPaid)+' to '+fmt(memberValidity)+'\nUTR: '+txn);
   }catch(e){alert('Member creation failed: '+e.message)}
 };
 window.rejectApplication=async id=>{
